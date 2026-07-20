@@ -1,0 +1,606 @@
+import os
+
+html_index = """<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comida Rápida WYD | El Mejor Sabor en Becerril, Cesar</title>
+    
+    <!-- SEO On-Page -->
+    <meta name="description" content="Disfruta de la mejor comida rápida en Becerril, Cesar. Preparada con ingredientes frescos: hamburguesas, perros calientes y más. Visítanos o pide a domicilio.">
+    <meta name="keywords" content="comida rápida becerril, hamburguesas becerril, restaurante becerril, domicilios comida cesar, comida rapida WYD">
+    <meta name="author" content="Maria Del Carmen Medalles Acosta">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://tudominio.com/">
+
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- SEO Técnico: Marcado de Datos Estructurados para Negocio Local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FoodEstablishment",
+      "name": "Comida Rápida WYD",
+      "telephone": "+573002675435",
+      "email": "romielaeslava14@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cl. 9 # 10-225",
+        "addressLocality": "Becerril",
+        "addressRegion": "Cesar",
+        "addressCountry": "CO"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    }
+    </script>
+
+    <style>
+        /* Variables de diseño */
+        :root {
+            --primary-color: #d90429; /* Rojo apetitoso */
+            --secondary-color: #ffb703; /* Amarillo cálido */
+            --dark-color: #2b2d42;
+            --light-color: #f8f9fa;
+            --text-color: #333333;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        /* Resets básicos */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { font-family: var(--font-body); color: var(--text-color); background-color: #ffffff; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Componentes reutilizables */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        .section-padding { padding: 80px 0; }
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.3);
+        }
+        .btn-primary:hover { background-color: #bf0424; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(217, 4, 41, 0.4); }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-family: var(--font-heading); color: var(--dark-color); font-size: 2.5rem; margin-bottom: 15px; }
+        .section-title p { color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* Header / Nav */
+        header { background-color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; color: var(--primary-color); }
+        .logo span { color: var(--secondary-color); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary-color); }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; background: none; border: none; cursor: pointer; color: var(--dark-color); }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(rgba(43, 45, 66, 0.8), rgba(43, 45, 66, 0.8)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; color: #ffffff; text-align: center; padding: 120px 0; }
+        .hero h1 { font-family: var(--font-heading); font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        /* Beneficios */
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .benefit-card { background: var(--light-color); padding: 40px 30px; border-radius: 10px; text-align: center; transition: var(--transition); border-bottom: 4px solid transparent; }
+        .benefit-card:hover { transform: translateY(-5px); border-bottom: 4px solid var(--primary-color); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .benefit-icon { font-size: 3rem; margin-bottom: 20px; }
+        .benefit-card h3 { font-family: var(--font-heading); color: var(--dark-color); margin-bottom: 15px; font-size: 1.3rem; }
+        .benefit-card p { color: #555; }
+
+        /* Servicios / Menú */
+        .services { background-color: #ffffff; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { border: 1px solid #eaeaea; border-radius: 10px; overflow: hidden; transition: var(--transition); }
+        .service-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .service-img { height: 200px; background-color: #ddd; width: 100%; display: flex; align-items: center; justify-content: center; color: #888; font-size: 0.9rem; }
+        .service-img.img-1 { background: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80') center/cover; }
+        .service-img.img-2 { background: url('https://images.unsplash.com/photo-1615719413546-198b25453f85?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80') center/cover; }
+        .service-img.img-3 { background: url('https://images.unsplash.com/photo-1625937751853-fc39ef649e5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80') center/cover; }
+        .service-content { padding: 25px; }
+        .service-content h3 { font-family: var(--font-heading); margin-bottom: 10px; color: var(--dark-color); }
+
+        /* Prueba Social (Honesta y Verificable) */
+        .social-proof { background-color: var(--light-color); }
+        .proof-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; text-align: center; }
+        .proof-item { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); flex: 1; min-width: 250px; max-width: 350px; }
+        .proof-item h4 { font-family: var(--font-heading); color: var(--primary-color); font-size: 1.2rem; margin-bottom: 10px; }
+
+        /* Transparencia y Contacto */
+        .contact-section { background-color: #ffffff; }
+        .contact-wrapper { display: flex; flex-wrap: wrap; gap: 50px; }
+        .contact-info { flex: 1; min-width: 300px; }
+        .contact-info h3 { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 20px; color: var(--dark-color); }
+        .info-item { display: flex; margin-bottom: 20px; align-items: flex-start; }
+        .info-icon { font-size: 1.5rem; color: var(--primary-color); margin-right: 15px; }
+        .info-text strong { display: block; margin-bottom: 5px; color: var(--dark-color); }
+        
+        .contact-form-container { flex: 1; min-width: 300px; background: var(--light-color); padding: 40px; border-radius: 10px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--dark-color); }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid #ccc; border-radius: 5px; font-family: var(--font-body); font-size: 1rem; transition: border 0.3s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); }
+        
+        /* Formulario mensaje éxito */
+        #form-success { display: none; background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-top: 15px; text-align: center; border: 1px solid #c3e6cb; }
+
+        /* Footer */
+        footer { background-color: var(--dark-color); color: #ffffff; padding: 50px 0 20px; }
+        .footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; margin-bottom: 40px; }
+        .footer-col { flex: 1; min-width: 250px; }
+        .footer-col h4 { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 20px; color: var(--secondary-color); }
+        .footer-col p { color: #ccc; margin-bottom: 10px; }
+        .footer-col a { color: #ccc; display: block; margin-bottom: 10px; transition: color 0.3s; }
+        .footer-col a:hover { color: #fff; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #888; font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 80px; left: 0; width: 100%; background: #fff; flex-direction: column; text-align: center; padding: 20px 0; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .section-title h2 { font-size: 2rem; }
+            .contact-wrapper { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Comida Rápida <span>WYD</span></a>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú">☰</button>
+            <nav class="nav-links" id="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#beneficios">Por qué elegirnos</a>
+                <a href="#menu">Nuestro Menú</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>El Auténtico Sabor de la Comida Rápida en Becerril</h1>
+            <p>Ingredientes frescos, porciones generosas y atención rápida. Calma tu antojo y disfruta con tu familia o amigos sin salir de casa.</p>
+            <a href="#contacto" class="btn-primary">¡Haz tu pedido ahora mismo!</a>
+        </div>
+    </section>
+
+    <!-- Beneficios (Propuesta de valor) -->
+    <section id="beneficios" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>¿Por qué elegir a WYD?</h2>
+                <p>Nos dedicamos a preparar cada comida con higiene, dedicación y el sabor local que a ti te gusta.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🍅</div>
+                    <h3>Ingredientes Frescos</h3>
+                    <p>Seleccionamos diariamente nuestras verduras y carnes en comercios locales de Becerril para garantizar la máxima calidad en tu comida.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Atención Rápida</h3>
+                    <p>Sabemos que cuando hay hambre, cada minuto cuenta. Preparamos y entregamos tus pedidos de manera ágil sin sacrificar la calidad.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💯</div>
+                    <h3>Sabor Auténtico</h3>
+                    <p>Nuestras salsas de la casa y el sazón único de nuestras recetas hacen que cada bocado sea una experiencia deliciosa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú / Servicios -->
+    <section id="menu" class="section-padding services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestro Menú Destacado</h2>
+                <p>Conoce nuestras opciones más populares y preparadas al instante.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img img-1" aria-label="Hamburguesa especial"></div>
+                    <div class="service-content">
+                        <h3>Hamburguesas Especiales</h3>
+                        <p>Carne jugosa 100% de res, pan fresco, queso fundido y nuestros vegetales seleccionados, acompañados de salsas artesanales.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img img-2" aria-label="Perro Caliente"></div>
+                    <div class="service-content">
+                        <h3>Perros Calientes</h3>
+                        <p>El clásico de siempre con un toque especial. Pan suave, salchicha de excelente calidad, papita ripio, queso y tus salsas favoritas.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img img-3" aria-label="Salchipapas"></div>
+                    <div class="service-content">
+                        <h3>Salchipapas y Picadas</h3>
+                        <p>Porciones abundantes ideales para compartir. Papas a la francesa crujientes, salchicha, queso costeño rallado y mucho más.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prueba Social (Honesta y Verificable) -->
+    <section class="section-padding social-proof">
+        <div class="container">
+            <div class="section-title">
+                <h2>Calidad que se Siente</h2>
+                <p>No usamos trucos, nuestro mejor respaldo es nuestro trabajo diario en Becerril.</p>
+            </div>
+            <div class="proof-container">
+                <div class="proof-item">
+                    <h4>Compromiso Local</h4>
+                    <p>Atendemos todos los días de la semana, de 8:00am a 5:00pm, comprometidos con brindar un servicio honesto y oportuno a la comunidad de Becerril.</p>
+                </div>
+                <div class="proof-item">
+                    <h4>Higiene Garantizada</h4>
+                    <p>Cumplimos con estrictas normas de manipulación de alimentos. Tu tranquilidad y salud son nuestra prioridad absoluta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transparencia y Contacto -->
+    <section id="contacto" class="section-padding contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Transparencia y Contacto</h2>
+                <p>¿Listo para ordenar o tienes alguna duda? Contáctanos, somos un negocio transparente y a tu disposición.</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Información del Negocio</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">👤</div>
+                        <div class="info-text">
+                            <strong>Representante</strong>
+                            Maria Del Carmen Medalles Acosta
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <strong>Dirección</strong>
+                            Cl. 9 # 10-225, Becerril, Cesar, Colombia
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-text">
+                            <strong>Teléfono (WhatsApp y Llamadas)</strong>
+                            <a href="tel:3002675435">300 267 5435</a>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-text">
+                            <strong>Correo Electrónico</strong>
+                            <a href="mailto:romielaeslava14@gmail.com">romielaeslava14@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">🕒</div>
+                        <div class="info-text">
+                            <strong>Horario de Atención</strong>
+                            Todos los días de la semana<br>De 8:00 am a 5:00 pm
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" required placeholder="Tu número de celular">
+                        </div>
+                        <div class="form-group">
+                            <label for="pedido">¿Qué deseas ordenar o consultar?</label>
+                            <textarea id="pedido" name="pedido" rows="4" required placeholder="Escribe aquí tu pedido o consulta..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Enviar Mensaje</button>
+                        <div id="form-success">¡Gracias! Hemos recibido tu mensaje. Te contactaremos en breve.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer con enlaces legales -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Comida Rápida WYD</h4>
+                    <p>La mejor calidad y sabor en Becerril, Cesar.</p>
+                    <p>Administrado por Maria Del Carmen Medalles Acosta.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal y Transparencia</h4>
+                    <a href="politica-de-privacidad.html">Política de Privacidad</a>
+                    <a href="terminos-y-condiciones.html">Términos y Condiciones</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto Rápido</h4>
+                    <p>Tel: 300 267 5435</p>
+                    <p>Cl. 9 # 10-225, Becerril</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 Comida Rápida WYD. Todos los derechos reservados. Diseñado cumpliendo políticas de transparencia.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Integrado -->
+    <script>
+        // Funcionalidad Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace (móvil)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Simulación de envío de formulario sin recargar (UX/UI y sin redirecciones extrañas)
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Aquí iría la conexión real con el backend o API de WhatsApp
+            
+            // Mostrar mensaje de éxito
+            formSuccess.style.display = 'block';
+            contactForm.reset();
+            
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(() => {
+                formSuccess.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
+"""
+
+html_privacy = """<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad | Comida Rápida WYD</title>
+    
+    <meta name="robots" content="noindex, follow"> <!-- Generalmente las legales no requieren indexación agresiva, pero dejamos follow -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #d90429;
+            --dark: #2b2d42;
+            --text: #333333;
+            --bg: #f8f9fa;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: var(--text); background-color: var(--bg); }
+        header { background-color: #ffffff; padding: 20px 5%; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .back-link { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 600; color: var(--primary); text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        
+        .container { max-width: 900px; margin: 50px auto; padding: 40px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1, h2 { font-family: 'Poppins', sans-serif; color: var(--dark); }
+        h1 { border-bottom: 2px solid var(--primary); padding-bottom: 15px; margin-bottom: 30px; font-size: 28px; }
+        h2 { margin-top: 35px; margin-bottom: 15px; font-size: 20px; }
+        p, li { font-size: 16px; margin-bottom: 15px; }
+        ul { margin-left: 20px; margin-bottom: 20px; }
+        
+        .contact-box { background: #fdf2f4; padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary); margin: 25px 0; }
+        
+        footer { text-align: center; padding: 30px 20px; background: var(--dark); color: #ffffff; margin-top: 50px; font-size: 14px; }
+        
+        @media (max-width: 768px) {
+            .container { margin: 20px; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-link">← Volver al Menú Principal</a>
+    </header>
+
+    <div class="container">
+        <h1>Política de Privacidad y Tratamiento de Datos</h1>
+        <p><strong>Última actualización:</strong> Año en curso</p>
+
+        <h2>1. Identidad del Responsable</h2>
+        <p>En cumplimiento con las normativas vigentes sobre protección de datos personales en Colombia (Ley 1581 de 2012), se informa de manera pública y transparente que la responsable del tratamiento de los datos recolectados en este sitio web es:</p>
+        <div class="contact-box">
+            <ul>
+                <li><strong>Titular del Negocio:</strong> Maria Del Carmen Medalles Acosta</li>
+                <li><strong>Nombre Comercial:</strong> Comida Rápida WYD</li>
+                <li><strong>Correo electrónico:</strong> romielaeslava14@gmail.com</li>
+                <li><strong>Teléfono / WhatsApp:</strong> 300 267 5435</li>
+                <li><strong>Dirección:</strong> Cl. 9 # 10-225, Becerril, Cesar, Colombia</li>
+            </ul>
+        </div>
+
+        <h2>2. Recopilación de la Información</h2>
+        <p>A través de nuestro formulario de contacto, recopilamos únicamente los datos estrictamente necesarios para gestionar su pedido o responder a sus inquietudes. Los datos solicitados pueden incluir:</p>
+        <ul>
+            <li>Nombre completo.</li>
+            <li>Número de teléfono celular.</li>
+            <li>Detalles del pedido o consulta.</li>
+        </ul>
+
+        <h2>3. Finalidad del Tratamiento de los Datos</h2>
+        <p>La información recolectada se utiliza con el propósito exclusivo de:</p>
+        <ul>
+            <li>Procesar, preparar y despachar sus pedidos de comida rápida.</li>
+            <li>Contactarle para confirmar detalles del pedido o de la entrega a domicilio.</li>
+            <li>Atender solicitudes, quejas o reclamos.</li>
+        </ul>
+        <p><strong>Garantizamos que su información no será vendida, cedida ni compartida con agencias de marketing u otros terceros.</strong></p>
+
+        <h2>4. Seguridad de los Datos</h2>
+        <p>Nos comprometemos a proteger la información proporcionada por nuestros clientes mediante prácticas seguras, evitando el acceso no autorizado, alteración o destrucción de sus datos personales.</p>
+
+        <h2>5. Derechos del Usuario</h2>
+        <p>Como titular de la información, usted tiene el derecho constitucional de conocer, actualizar, rectificar o solicitar la eliminación de sus datos personales de nuestros registros. Para ejercer este derecho, puede comunicarse al correo <strong>romielaeslava14@gmail.com</strong> o al teléfono <strong>300 267 5435</strong>.</p>
+    </div>
+
+    <footer>
+        &copy; Comida Rápida WYD - Dirigido por Maria Del Carmen Medalles Acosta. Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>
+"""
+
+html_terms = """<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos y Condiciones | Comida Rápida WYD</title>
+    
+    <meta name="robots" content="noindex, follow">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #d90429;
+            --dark: #2b2d42;
+            --text: #333333;
+            --bg: #f8f9fa;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: var(--text); background-color: var(--bg); }
+        header { background-color: #ffffff; padding: 20px 5%; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .back-link { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 600; color: var(--primary); text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        
+        .container { max-width: 900px; margin: 50px auto; padding: 40px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1, h2 { font-family: 'Poppins', sans-serif; color: var(--dark); }
+        h1 { border-bottom: 2px solid var(--primary); padding-bottom: 15px; margin-bottom: 30px; font-size: 28px; }
+        h2 { margin-top: 35px; margin-bottom: 15px; font-size: 20px; }
+        p, li { font-size: 16px; margin-bottom: 15px; }
+        ul { margin-left: 20px; margin-bottom: 20px; }
+        
+        .highlight { background: #fdf2f4; padding: 15px; border-left: 4px solid var(--primary); border-radius: 4px; font-weight: 500; color: var(--dark); margin: 20px 0; }
+        
+        footer { text-align: center; padding: 30px 20px; background: var(--dark); color: #ffffff; margin-top: 50px; font-size: 14px; }
+        
+        @media (max-width: 768px) {
+            .container { margin: 20px; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-link">← Volver al Menú Principal</a>
+    </header>
+
+    <div class="container">
+        <h1>Términos y Condiciones del Servicio</h1>
+        <p><strong>Última actualización:</strong> Año en curso</p>
+
+        <h2>1. Información General y Aceptación</h2>
+        <p>El acceso y uso de este sitio web, así como la realización de pedidos a <strong>Comida Rápida WYD</strong> (representada legalmente por Maria Del Carmen Medalles Acosta), implica la aceptación plena y sin reservas de los presentes Términos y Condiciones por parte del cliente.</p>
+
+        <h2>2. Naturaleza del Servicio</h2>
+        <p class="highlight">Somos un establecimiento dedicado a la preparación y venta de comidas rápidas ubicado en Becerril, Cesar, Colombia. Nuestra plataforma web tiene un propósito informativo y de facilitación de contacto para la toma de pedidos.</p>
+
+        <h2>3. Horarios de Atención y Recepción de Pedidos</h2>
+        <p>Nuestro horario de atención establecido es <strong>todos los días de la semana, de 8:00 am a 5:00 pm</strong>. Los pedidos recibidos fuera de esta franja horaria no podrán ser procesados de manera inmediata y estarán sujetos a confirmación en el siguiente horario hábil.</p>
+
+        <h2>4. Tiempos de Entrega e Ingredientes</h2>
+        <ul>
+            <li><strong>Tiempos de entrega:</strong> Los tiempos de preparación y entrega a domicilio son estimativos y pueden variar dependiendo del volumen de pedidos, condiciones climáticas o ubicación exacta dentro de Becerril.</li>
+            <li><strong>Disponibilidad:</strong> Todos los productos de nuestro menú están sujetos a disponibilidad diaria de ingredientes frescos. En caso de no contar con algún insumo para su pedido, nos pondremos en contacto para ofrecerle una alternativa.</li>
+        </ul>
+
+        <h2>5. Veracidad de la Información del Cliente</h2>
+        <p>Para garantizar una entrega exitosa, el cliente se compromete a proporcionar información verídica, exacta y completa en el formulario de contacto o vía telefónica (nombre, dirección y teléfono). No nos hacemos responsables por pedidos no entregados debido a errores en la dirección proporcionada por el cliente.</p>
+
+        <h2>6. Políticas de Atención al Cliente</h2>
+        <p>Si surge alguna eventualidad con su pedido, le invitamos a comunicarse de manera inmediata a nuestras líneas de atención para brindarle una solución oportuna. Nos comprometemos a mantener una comunicación honesta y respetuosa.</p>
+
+        <h2>7. Datos de Contacto Oficiales</h2>
+        <p>Para consultas, pedidos o soporte relacionado con estos términos, contáctenos en:</p>
+        <ul>
+            <li><strong>Responsable:</strong> Maria Del Carmen Medalles Acosta</li>
+            <li><strong>Teléfono:</strong> 300 267 5435</li>
+            <li><strong>Correo:</strong> romielaeslava14@gmail.com</li>
+            <li><strong>Ubicación:</strong> Cl. 9 # 10-225, Becerril, Cesar, Colombia</li>
+        </ul>
+    </div>
+
+    <footer>
+        &copy; Comida Rápida WYD - Dirigido por Maria Del Carmen Medalles Acosta. Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>
+"""
+
+# Guardar los archivos generados
+with open("/mnt/data/index.html", "w", encoding="utf-8") as f:
+    f.write(html_index)
+
+with open("/mnt/data/politica-de-privacidad.html", "w", encoding="utf-8") as f:
+    f.write(html_privacy)
+
+with open("/mnt/data/terminos-y-condiciones.html", "w", encoding="utf-8") as f:
+    f.write(html_terms)
+
+print("Archivos HTML generados exitosamente.")
